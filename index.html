@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>For You ❤️ (Director’s Cut)</title>
+  <title>For You ❤️ — Studio Cut</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
@@ -22,7 +22,8 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      z-index: 99999;
+      z-index: 9999;
+      transition: opacity 1.2s ease;
     }
 
     #intro h1 {
@@ -35,27 +36,29 @@
     }
 
     body.active {
-      background: radial-gradient(circle at top, #1a0012, #000);
+      background: radial-gradient(circle at top, #120012, #000);
     }
 
     h1 {
       text-align: center;
       color: #ff4d6d;
-      margin-top: 30px;
+      margin-top: 25px;
     }
 
     .box {
       background: rgba(255,255,255,0.06);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255,255,255,0.1);
-      padding: 25px;
-      margin: 20px auto;
+      padding: 20px;
+      margin: 18px auto;
       max-width: 650px;
-      border-radius: 18px;
+      border-radius: 16px;
+      position: relative;
+      z-index: 2;
     }
 
     button {
-      padding: 10px 16px;
+      padding: 10px 14px;
       border: none;
       border-radius: 10px;
       background: #ff4d6d;
@@ -69,39 +72,61 @@
       min-height: 80px;
     }
 
-    .confetti {
+    /* 🌧️ RAIN */
+    .rain {
       position: fixed;
-      width: 6px;
-      height: 6px;
-      top: -10px;
-      animation: fall 3s linear forwards;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .drop {
+      position: absolute;
+      width: 1px;
+      height: 90px;
+      background: rgba(255,255,255,0.08);
+      animation: fall linear infinite;
     }
 
     @keyframes fall {
-      to { transform: translateY(100vh); opacity: 0; }
+      to { transform: translateY(110vh); }
     }
 
+    /* ❤️ HEARTS */
     .heart {
       position: fixed;
       bottom: -20px;
       color: #ff4d6d;
       animation: floatUp 7s linear;
       pointer-events: none;
+      z-index: 3;
     }
 
     @keyframes floatUp {
       to { transform: translateY(-110vh); opacity: 0; }
     }
 
-    .shake {
-      animation: shake 0.3s;
+    /* 🎬 CREDITS */
+    #credits {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      z-index: 99998;
     }
 
-    @keyframes shake {
-      0% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      50% { transform: translateX(5px); }
-      100% { transform: translateX(0); }
+    .credit-text {
+      animation: scrollUp 14s linear forwards;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    @keyframes scrollUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(-130%); }
     }
 
     #ending {
@@ -109,26 +134,15 @@
       inset: 0;
       background: black;
       display: none;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 20px;
       z-index: 99999;
+      padding: 20px;
     }
 
-    #ending h1 {
-      color: #ff4d6d;
-    }
-
-    #error {
-      color: #ff4d6d;
-      display: none;
-    }
-
-    #secret {
-      display: none;
-    }
+    #error { color: #ff4d6d; display:none; }
+    #secret { display:none; }
   </style>
 </head>
 
@@ -136,10 +150,13 @@
 
 <!-- 🎬 INTRO -->
 <div id="intro">
-  <h1>NETFLIX PRESENTS</h1>
-  <p>A Story That Was Never Ordinary ❤️</p>
-  <button onclick="start()">Enter</button>
+  <h1>STUDIO CUT</h1>
+  <p>A Love Built on Something Higher ❤️</p>
+  <button onclick="startFilm()">Enter</button>
 </div>
+
+<!-- 🌧️ RAIN -->
+<div class="rain" id="rain"></div>
 
 <!-- 🎵 MUSIC -->
 <audio id="music" loop>
@@ -154,11 +171,31 @@
   <p id="letter" class="typing"></p>
 </div>
 
+<!-- ✝️ GODLY LOVE SECTION (REPLACES MEMORY SCENE) -->
+<div class="box">
+  <h2>✝️ Godly Love</h2>
+  <p>
+    Love is not just emotion it is covenant, patience, and choice.
+  </p>
+
+  <p style="margin-top:10px;">
+    <b>Ecclesiastes 4:9-12</b><br>
+    “Two are better than one, because they have a good return for their labor.  
+    If either of them falls down, one can help the other up…  
+    A cord of three strands is not quickly broken.”
+  </p>
+
+  <p style="margin-top:10px;">
+    <b>1 Corinthians 13:4-7</b><br>
+    “Love is patient, love is kind… It always protects, always trusts, always hopes, always perseveres.”
+  </p>
+</div>
+
 <!-- 📖 STORY -->
 <div class="box">
   <h2>📖 Our Story</h2>
   <p><b>How we met:</b> At work… Amazon out of all places😂</p>
-  <p><b>Favorite memory:</b> That backseat moment… you know, shake that booty fa mee 😌</p>
+  <p><b>What remained:</b> Something deeper than timing,stronger than anything i'd ever imagine</p>
 </div>
 
 <!-- 🔒 SECRET -->
@@ -170,91 +207,141 @@
   <p id="error">not quite…</p>
   <p id="secret">💖 I would still choose you. Always.</p>
 
-  <button onclick="showEnding()">End Film</button>
+  <button onclick="showCredits()">End Film</button>
+</div>
+
+<!-- 🎬 CREDITS -->
+<div id="credits">
+  <div class="credit-text">
+    <h2>CAST</h2>
+    <p>You</p>
+    <p>Me</p>
+
+    <br><br>
+
+    <h2>WRITTEN BY</h2>
+    <p>Faith, timing, and grace</p>
+
+    <br><br>
+
+    <h2>DIRECTED BY</h2>
+    <p>Something bigger than us</p>
+
+    <br><br>
+
+    <h2>FINAL VERDICT</h2>
+    <p>Love that is built on God does not break easily.</p>
+  </div>
 </div>
 
 <!-- 🎬 END -->
 <div id="ending">
   <h1>The End</h1>
-  <p>
-    Grateful to be yours…<br>
-    Grateful you are mine.
-  </p>
+  <p>Some love stories aren’t finished…<br>they are anchored.</p>
 </div>
 
 <script>
 let i = 0;
 
-const text = `This isn’t just a story…
-it’s a feeling.
+const text = `This isn’t just affection…
+it is something deeper.
 
-You feel like home.
-The kind I never want to leave.
+Not perfect.
+Not easy.
+But chosen.
 
-you are my half, my bestfriend. I love you more than anything.`;
+And what is built with intention…
+does not fall easily.`;
 
-function start() {
-  document.getElementById("intro").style.display = "none";
-  document.body.classList.add("active");
+function startFilm() {
+  const intro = document.getElementById("intro");
+  intro.style.opacity = "0";
 
-  // IMPORTANT FIX: user gesture guarantees music + typing
-  const music = document.getElementById("music");
-  music.volume = 0.6;
-  music.play().catch(()=>{});
-
-  typeLetter();
+  setTimeout(() => {
+    intro.style.display = "none";
+    document.body.classList.add("active");
+    startMusic();
+    typeText();
+    startRain();
+  }, 1200);
 }
 
-function typeLetter() {
+/* 🎧 MUSIC */
+function startMusic() {
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play().catch(()=>{});
+
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 0.6) {
+      v += 0.02;
+      music.volume = v;
+    } else {
+      clearInterval(fade);
+    }
+  }, 80);
+}
+
+/* 💌 TYPE */
+function typeText() {
   const el = document.getElementById("letter");
 
   if (i < text.length) {
     el.innerHTML += text[i] === "\n" ? "<br>" : text[i];
     i++;
-    setTimeout(typeLetter, 35);
+    setTimeout(typeText, 38);
   }
 }
 
+/* 🔒 SECRET */
 function unlock() {
   const val = document.getElementById("pass").value.toLowerCase();
 
   if (val === "love") {
     document.getElementById("secret").style.display = "block";
     document.getElementById("error").style.display = "none";
-    confetti();
   } else {
     document.getElementById("error").style.display = "block";
-    document.body.classList.add("shake");
-    setTimeout(()=>document.body.classList.remove("shake"),300);
   }
 }
 
-function confetti() {
+/* 🎬 CREDITS */
+function showCredits() {
+  document.getElementById("credits").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("ending").style.display = "flex";
+  }, 14000);
+}
+
+/* 🌧️ RAIN */
+function startRain() {
+  const rain = document.getElementById("rain");
+
   for (let i = 0; i < 70; i++) {
-    const c = document.createElement("div");
-    c.className = "confetti";
-    c.style.left = Math.random()*100 + "vw";
-    c.style.background = ["#ff4d6d","#ff85a2","#fff"][Math.floor(Math.random()*3)];
-    document.body.appendChild(c);
-    setTimeout(()=>c.remove(),3000);
+    const drop = document.createElement("div");
+    drop.className = "drop";
+    drop.style.left = Math.random() * 100 + "vw";
+    drop.style.animationDuration = (0.6 + Math.random()) + "s";
+    drop.style.opacity = Math.random();
+    rain.appendChild(drop);
   }
 }
 
-function showEnding() {
-  document.getElementById("ending").style.display = "flex";
-  document.getElementById("music").volume = 0.2;
-}
-
-function hearts() {
+/* ❤️ HEARTS */
+setInterval(() => {
   const h = document.createElement("div");
   h.className = "heart";
   h.innerHTML = "❤️";
-  h.style.left = Math.random()*100 + "vw";
+  h.style.left = Math.random() * 100 + "vw";
   document.body.appendChild(h);
-  setTimeout(()=>h.remove(),7000);
-}
-setInterval(hearts, 700);
+  setTimeout(() => h.remove(), 7000);
+}, 700);
 </script>
+
+</body>
+</html>
 
 </body>
 </html>
