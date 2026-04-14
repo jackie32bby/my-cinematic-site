@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️ (Director’s Cut)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* 🎬 INTRO */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+
+    #intro h1 {
+      color: #e50914;
+      letter-spacing: 4px;
+    }
+
+    #intro p {
+      opacity: 0.7;
+    }
+
+    body.active {
+      background: radial-gradient(circle at top, #1a0012, #000);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4d6d;
+      margin-top: 30px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 650px;
+      border-radius: 18px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    .typing {
+      border-right: 2px solid #ff4d6d;
+      white-space: pre-wrap;
+      min-height: 80px;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      top: -10px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff4d6d;
+      animation: floatUp 7s linear;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      100% { transform: translateX(0); }
+    }
+
+    #ending {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 99999;
+    }
+
+    #ending h1 {
+      color: #ff4d6d;
+    }
+
+    #error {
+      color: #ff4d6d;
+      display: none;
+    }
+
+    #secret {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+  <h1>NETFLIX PRESENTS</h1>
+  <p>A Story That Was Never Ordinary ❤️</p>
+  <button onclick="start()">Enter</button>
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/13/audio_c8b1f3f0c5.mp3?filename=romantic-love-ambient-112191.mp3">
+</audio>
+
+<h1>For You ❤️</h1>
+
+<!-- 💌 LETTER -->
+<div class="box">
+  <h2>💌 A Letter For You</h2>
+  <p id="letter" class="typing"></p>
+</div>
+
+<!-- 📖 STORY -->
+<div class="box">
+  <h2>📖 Our Story</h2>
+  <p><b>How we met:</b> At work… Amazon out of all places😂</p>
+  <p><b>Favorite memory:</b> That backseat moment… you know, shake that booty fa mee 😌</p>
+</div>
+
+<!-- 🔒 SECRET -->
+<div class="box">
+  <h2>🔒 Secret Message</h2>
+  <input id="pass" type="password" placeholder="Enter code..." />
+  <button onclick="unlock()">Unlock</button>
+
+  <p id="error">not quite…</p>
+  <p id="secret">💖 I would still choose you. Always.</p>
+
+  <button onclick="showEnding()">End Film</button>
+</div>
+
+<!-- 🎬 END -->
+<div id="ending">
+  <h1>The End</h1>
+  <p>
+    Grateful to be yours…<br>
+    Grateful you are mine.
+  </p>
+</div>
+
+<script>
+let i = 0;
+
+const text = `This isn’t just a story…
+it’s a feeling.
+
+You feel like home.
+The kind I never want to leave.
+
+you are my half, my bestfriend. I love you more than anything.`;
+
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.body.classList.add("active");
+
+  // IMPORTANT FIX: user gesture guarantees music + typing
+  const music = document.getElementById("music");
+  music.volume = 0.6;
+  music.play().catch(()=>{});
+
+  typeLetter();
+}
+
+function typeLetter() {
+  const el = document.getElementById("letter");
+
+  if (i < text.length) {
+    el.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+    i++;
+    setTimeout(typeLetter, 35);
+  }
+}
+
+function unlock() {
+  const val = document.getElementById("pass").value.toLowerCase();
+
+  if (val === "love") {
+    document.getElementById("secret").style.display = "block";
+    document.getElementById("error").style.display = "none";
+    confetti();
+  } else {
+    document.getElementById("error").style.display = "block";
+    document.body.classList.add("shake");
+    setTimeout(()=>document.body.classList.remove("shake"),300);
+  }
+}
+
+function confetti() {
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = ["#ff4d6d","#ff85a2","#fff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function showEnding() {
+  document.getElementById("ending").style.display = "flex";
+  document.getElementById("music").volume = 0.2;
+}
+
+function hearts() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(hearts, 700);
+</script>
+
+</body>
+</html>
